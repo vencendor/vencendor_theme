@@ -605,6 +605,9 @@ var reaction_point = 0;
 
 // --------------- Реакции скролла -------------	
 $(window).scroll(function() {
+	if ( document.body.classList.contains('vencendor-front') ) {
+		return;
+	}
 	
 	
 	showScroll();

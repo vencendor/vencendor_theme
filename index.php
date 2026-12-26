@@ -14,7 +14,15 @@
  * @since Twenty Sixteen 1.0
  */
 
-get_header(); ?>
+get_header();
+
+if ( vencendor_is_italian_landing() ) {
+	get_template_part( 'template-parts/landing-blog' );
+	get_template_part( 'template-parts/landing-contact' );
+	get_footer();
+	return;
+}
+?>
 <div id="blog" class="whitebl">
 	<div>
 		<div>

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * The template for displaying the footer
  *
@@ -8,10 +8,13 @@
  * @subpackage Twenty_Sixteen
  * @since Twenty Sixteen 1.0
  */
+$show_new_landing = vencendor_is_italian_landing();
 ?>
+<?php if ( ! $show_new_landing ) : ?>
 	</div>
 </div>
-                <?php if ( is_front_page() && is_home() ) {?>
+<?php endif; ?>
+                <?php if ( ! $show_new_landing && is_front_page() && is_home() ) {?>
 				<div id="question" class="bleckbl">
                     <div class="center">
                         <div class="moduletable">
@@ -26,20 +29,11 @@
                                         <div><span class="livicon shadowed" data-s="40" data-color="#fff" data-name="clock" data-hc="#fff" data-onparent="true"  style="width: 40px; height: 40px;"></span></div>
                                         <div class="contdiv"><b><? _e("Daily"); ?></b><br>
                                             с 10:00 до 19:00</div></div>
-                                    <div class="phones">
-                                        <div><span class="livicon shadowed" data-s="40" data-color="#fff" data-name="phone" data-hc="#fff" data-onparent="true"  style="width: 40px; height: 40px;"></span></div>
-                                        <div class="contdiv"><b>WhatsApp, Viber</b><br>
-                                            <span><a href="https://api.whatsapp.com/send?phone=37379556660" target="_blank">+39-388-481-48-72</a></span>
-                                        </div>
-                                    </div>
                                     <div class="emails">
                                         <div><span class="livicon shadowed" data-s="40" data-color="#fff" data-name="mail" data-hc="#fff" data-onparent="true"  style="width: 40px; height: 40px;"></span></div>
                                         <div class="contdiv">
                                             <b>E-mail</b><br><a href="mailto:master@vencendor@com" target="_blank">master@vencendor@com</a><br>
                                         </div></div>
-                                    <div class="skype">
-                                        <div><span class="livicon shadowed" data-s="40" data-color="#fff" data-name="skype" data-hc="#fff" data-onparent="true"  style="width: 40px; height: 40px;"></span></div>
-                                        <div class="contdiv"><b>Skype</b><br><a href="skype:saibot_z" target="_blank">saibot_z</a></div></div>
                                         <div class="telegram">
                                         <div><span class="livicon shadowed" data-s="40" data-color="#fff" data-name="paper-plane" data-hc="#fff" data-onparent="true"  style="width: 40px; height: 40px;"></span></div>
                                         <div class="contdiv"><b>Telegram</b><br><a href="telegram:vencendor" target="_blank">@Vencendor</a></div></div>
@@ -68,6 +62,13 @@
 				<?php } ?> 
 			</article>
 </section>
+<?php if ( $show_new_landing ) : ?>
+<footer class="vencendor-footer vencendor-wave-start">
+    <a href="<?php echo esc_url( home_url( '/', 'relative' ) ); ?>">Vencendor</a>
+    <small>© <?php echo esc_html( wp_date( 'Y' ) ); ?> Andrei Ceban</small>
+    <a href="#homepage">Torna su <span aria-hidden="true">↑</span></a>
+</footer>
+<?php else : ?>
 <footer id="footer">
             <div id="contacts">
                 <div class="center">
@@ -82,7 +83,6 @@
                                 <div itemscope="" itemtype="http://schema.org/PostalAddress">
                                     <div class="emails" itemprop="email"><span class="livicon shadowed" data-s="19" data-color="#fff" data-name="mail" data-hc="#fff" data-onparent="true"  style="width: 19px; height: 19px;"></span>master@vencendor@com
                                     </div>
-                                    <div class="skype"><span class="livicon shadowed" data-s="18" data-color="#fff" data-name="skype" data-hc="#fff" data-onparent="true"  style="width: 18px; height: 18px;"></span>saibot_z</div>
                                 </div></div>
 
                         </div>
@@ -125,7 +125,7 @@
                     <div xmlns:v="http://rdf.data-vocabulary.org/#">
                         <span typeof="v:Breadcrumb"><a property="v:title" rel="v:url" href="/#service">✔ Создание сайтов от разработчика</a> </span> 
                         <span typeof="v:Breadcrumb"> <a property="v:title" rel="v:url" href="/portfolio">✔ Портфолио веб-разработчика сайтов</a> </span> 
-                        <span typeof="v:Breadcrumb"> <a property="v:title" rel="v:url" href="/blog">✔ Контакты ☎ +39-388-481-48-72 </a> </span>
+                        <span typeof="v:Breadcrumb"> <a property="v:title" rel="v:url" href="/#contacts">✔ Контакты</a> </span>
                     </div>
                 </div>
 
@@ -137,7 +137,6 @@
 
         </footer>
         <div class="topbt" style="display: none;"><a href="#"><span></span></a></div>
-
         <div id="popup"> <span class="button b-close">×</span>
 
             <div class="moduletable">
@@ -159,6 +158,7 @@
             </div>
 
         </div>
+<?php endif; ?>
         <script type="text/javascript" src="<? echo bloginfo('template_url'); ?>/js/openapi.js"></script>
 
         <!-- VK Widget -->
@@ -177,7 +177,7 @@
         <script type="text/javascript" src="<? echo bloginfo('template_url'); ?>/js/slick.js"></script>
         <script type="text/javascript" src="<? echo bloginfo('template_url'); ?>/js/jquery.js"></script> 
         <script type="text/javascript" src="<? echo bloginfo('template_url'); ?>/js/jquery_002.js"></script> 
-        <script type="text/javascript" src="<? echo bloginfo('template_url'); ?>/js/script.js"></script>
+        <script type="text/javascript" src="<?php echo esc_url( add_query_arg( 'ver', filemtime( get_theme_file_path( 'js/script.js' ) ), get_theme_file_uri( 'js/script.js' ) ) ); ?>"></script>
         <!-- body content -->
         <script type="module" src="<? echo bloginfo('template_url'); ?>/js/cookieconsent-config.js"></script>
 <?php wp_footer(); ?>

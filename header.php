@@ -10,6 +10,12 @@
  */
  
 
+$locale = get_locale();
+$show_new_landing = vencendor_is_italian_landing();
+wp_enqueue_style( 'vencendor-landing', get_theme_file_uri( 'css/landing.css' ), array(), filemtime( get_theme_file_path( 'css/landing.css' ) ) );
+if ( $show_new_landing ) {
+	wp_enqueue_script( 'vencendor-landing', get_theme_file_uri( 'js/landing.js' ), array(), filemtime( get_theme_file_path( 'js/landing.js' ) ), true );
+}
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?> ><head>
 	
@@ -53,27 +59,11 @@
         </script>
         <script type="text/javascript" src="<? echo bloginfo('template_url'); ?>/js/openapi_002.js"></script>
     </head>
-    <body id="homepage">
+    <body id="homepage"<?php if ( $show_new_landing ) { echo ' class="vencendor-front"'; } ?>>
         <header id="header" class="night">
             <div class="head">
-                <div class="tophead">
-                    <div class="center">
-                        <nav class="mainmenu">
-                            <div class="mobmenu"><span  style="width: 28px; height: 28px;"></span><? _e("Menu"); ?></div>
-                            <div class="lang_selector"><a href="/it/">It</a><a href="/en/">En</a><a href="/ru/">Ru</a></div>
-                            <ul class="nav menu">
-                                <li class="logo_v"><a href="/" title="Vencendor home page"></a></li>
-								<li class="item-102">
-									<a href="/#abaut" title="Vencendor about page"><span class="livicon shadowed" data-s="28" data-color="#fff" data-name="address-book" data-hc="#fff" data-onparent="true"  style="width: 28px; height: 28px;"></span><span class="name"><? _e('About', "vencendortheme"); ?></span></a></li>
-								<li class="item-103">
-									<a href="/#portfolio" title="Vencendor portfolio page"><span class="livicon shadowed" data-name="image" data-hc="#fff" data-s="28" data-color="#fff" data-onparent="true"  style="width: 28px; height: 28px;"></span><span class="name">Gli ultimi progetti</span></a></li>
-								<li class="item-104"><a href="/service" title="Vencendor services "><span class="livicon shadowed" data-name="gears" data-hc="#fff" data-s="28" data-color="#fff" data-onparent="true"  style="width: 28px; height: 28px;"></span><span class="name">Servizi</span></a></li>
-								<li class="item-105"><a href="/cooperation" title="Vencendor cooperation"><span class="livicon shadowed" data-name="users" data-hc="#fff" data-s="28" data-color="#fff" data-onparent="true" style="width: 28px; height: 28px;"></span><span class="name"><? _e("Cooperation", "vencendortheme"); ?></span></a></li>
-								<li class="item-106"><a href="/#blog"  title="Vencendor contacts"><span class="livicon shadowed" data-name="notebook" data-hc="#fff" data-s="28" data-color="#fff" data-onparent="true" style="width: 28px; height: 28px;"></span><span class="name"><? _e("Blog", "vencendortheme"); ?></span></a></li><li class="item-107"><a href="/#contacts"><span class="livicon shadowed" data-name="cellphone" data-hc="#fff" data-s="28" data-color="#fff" data-onparent="true"  style="width: 28px; height: 28px;"></span><span class="name"><? _e("Contact", "vencendortheme"); ?></span></a></li>
-							</ul>
-                        </nav>
-                    </div>
-                </div>
+                <?php get_template_part( 'template-parts/site-navigation' ); ?>
+                <?php if ( ! $show_new_landing ) : ?>
                 <div class="mhead">
                     <div class="center">
 						<div class="icons"> PHP </div>
@@ -117,6 +107,7 @@
 						
                     </div>
                 </div>
+                <?php endif; ?>
             </div>
 
         </header>
@@ -129,25 +120,29 @@
 				<?php if ( is_front_page() && is_home() ){
                 
                 
-                if($_COOKIE['admin_debug']==="yes"){
+                if ( ( $_COOKIE['admin_debug'] ?? '' ) === 'yes' ) {
                     echo "<pre style='font-size:12px'>";
-                    var_dump( get_locale()  );
+                    var_dump( $locale );
                     echo "</pre>";
                    }
                 
-                    switch( get_locale() ) {
+                    switch ( $locale ) {
                         case "ru_RU" : get_template_part( 'template-parts/index-landing-top-ru'); break;
                         case "it_IT" : get_template_part( 'template-parts/index-landing-top-it'); break;
                         case "en_US" : get_template_part( 'template-parts/index-landing-top-en'); break;
                     } ?>
                     
                 
+                <?php if ( ! $show_new_landing ) : ?>
                 <script src="<? echo bloginfo('template_url'); ?>/js/particles/particles.min.js"></script>
                 <script src="<? echo bloginfo('template_url'); ?>/js/particles/app.js"></script>
+                <?php endif; ?>
 			
 				<? } ?>
 		
 		
+				<?php if ( ! $show_new_landing ) : ?>
 				<div class="whiteblock">
 					<div>
+				<?php endif; ?>
 
