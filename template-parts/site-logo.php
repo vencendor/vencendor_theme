@@ -1,8 +1,9 @@
+<?php $gradient_id = wp_unique_id( 'vencendor-logo-gradient-' ); ?>
 <svg class="vencendor-logo" viewBox="0 0 1432 240" width="322" height="54" aria-hidden="true" focusable="false">
 <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"><path d="M126 8L220 72L119 56Z"></path><path d="M94 42L83 138L31 132Z"></path><path d="M112 84L176 92L169 153L106 147Z"></path><path d="M202 96L253 101L198 168Z"></path><path d="M68 165L165 179L159 229Z"></path></g>
-<defs><linearGradient id="vencendor-logo-gradient" gradientUnits="userSpaceOnUse" x1="290" y1="86" x2="416" y2="220"><stop offset="0" stop-color="#ff6a9a"></stop><stop offset=".55" stop-color="#ff2d6f"></stop><stop offset="1" stop-color="#c2185b"></stop></linearGradient></defs>
+<defs><linearGradient id="<?php echo esc_attr( $gradient_id ); ?>" gradientUnits="userSpaceOnUse" x1="290" y1="86" x2="416" y2="220"><stop offset="0" stop-color="#ff6a9a"></stop><stop offset=".55" stop-color="#ff2d6f"></stop><stop offset="1" stop-color="#c2185b"></stop></linearGradient></defs>
 <g class="vencendor-logo__v" fill="none" stroke-linecap="round" stroke-linejoin="round">
-	<path class="vencendor-logo__stroke" d="M290 86L353 220L416 86" pathLength="100" stroke="url(#vencendor-logo-gradient)" stroke-width="31"/>
+	<path class="vencendor-logo__stroke" d="M290 86L353 220L416 86" pathLength="100" stroke="url(#<?php echo esc_attr( $gradient_id ); ?>)" stroke-width="31"/>
 	<path class="vencendor-logo__glint" d="M290 86L353 220L416 86" pathLength="100" stroke="#fff" stroke-width="10"/>
 </g>
 <g transform="translate(136 0)">

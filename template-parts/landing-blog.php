@@ -17,11 +17,11 @@ if ( ! $recent->have_posts() ) {
 		<?php while ( $recent->have_posts() ) : ?>
 			<?php $recent->the_post(); ?>
 			<article class="vencendor-blog__post vencendor-card">
-				<h3><a href="<?php the_permalink(); ?>"><?php echo esc_html( get_the_title() ?: 'Articolo' ); ?></a></h3>
+				<h3><a href="<?php the_permalink(); ?>"><?php echo esc_html( get_the_title() ?: vencendor_landing_text( 'Articolo', 'Article' ) ); ?></a></h3>
 				<p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( get_the_excerpt() ), 18, '…' ) ); ?></p>
 			</article>
 		<?php endwhile; ?>
 		<?php wp_reset_postdata(); ?>
 	</div>
-	<a class="vencendor-link vencendor-blog__more" href="<?php echo esc_url( home_url( '/blog', 'relative' ) ); ?>">Tutti gli articoli <span aria-hidden="true">→</span></a>
+	<a class="vencendor-link vencendor-blog__more" href="<?php echo esc_url( home_url( '/blog', 'relative' ) ); ?>"><?php echo esc_html( vencendor_landing_text( 'Tutti gli articoli', 'All articles' ) ); ?> <span aria-hidden="true">→</span></a>
 </section>

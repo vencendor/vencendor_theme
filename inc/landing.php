@@ -1,7 +1,23 @@
 <?php
 
-function vencendor_is_italian_landing() {
-	return is_front_page() && is_home() && 'it_IT' === get_locale();
+function vencendor_is_landing() {
+	return is_front_page() && is_home();
+}
+
+function vencendor_site_language() {
+	return 'it' === substr( get_locale(), 0, 2 ) ? 'it' : 'en';
+}
+
+function vencendor_landing_text( $italian, $english ) {
+	return 'it' === vencendor_site_language() ? $italian : $english;
+}
+
+function vencendor_project_sites() {
+	return array(
+		'Timub'     => 'https://timub.com/',
+		'Nutedia'   => 'https://nutedia.vencendor.com/',
+		'QuizMoton' => 'https://quizmoton.vencendor.com/',
+	);
 }
 
 function vencendor_contact_email() {

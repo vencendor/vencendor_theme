@@ -30,8 +30,7 @@
  * Twenty Sixteen only works in WordPress 4.4 or later.
  */
  
-if( $_SERVER['REQUEST_URI'] === "/ru/" ){
-    setcookie ("userlanguage", "ru", time()+3600, "/");
+if ( ( $_SERVER['REQUEST_URI'] ?? '' ) === '/ru/' ) {
     wp_safe_redirect( "/" );
     die;
 }
@@ -48,7 +47,6 @@ if( $_SERVER['REQUEST_URI'] === "/en/" ){
 
 if( isset($_COOKIE['userlanguage']) ){  
     switch($_COOKIE['userlanguage']) {
-        case 'ru' : switch_to_locale('ru_RU'); break; 
         case 'it' : switch_to_locale('it_IT'); break; 
         case 'en' : switch_to_locale('en_US'); break; 
     }

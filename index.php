@@ -16,7 +16,7 @@
 
 get_header();
 
-if ( vencendor_is_italian_landing() ) {
+if ( vencendor_is_landing() ) {
 	get_template_part( 'template-parts/landing-blog' );
 	get_template_part( 'template-parts/landing-contact' );
 	get_footer();

@@ -1,5 +1,4 @@
-.vencendor-header,
-.vencendor-front {
+#homepage {
     --vencendor-pink: #ff4d85;
     --vencendor-grid: linear-gradient(#ffffff0c 1px, transparent 1px),
         linear-gradient(90deg, #ffffff0c 1px, transparent 1px);
@@ -168,7 +167,8 @@
     outline-offset: 3px;
 }
 
-#homepage.vencendor-front #content::before {
+#homepage #header + #content::before,
+#content > .article > .whiteblock:first-child::before {
     display: none;
 }
 
@@ -270,27 +270,31 @@
     50% { transform: translateY(-12px); }
 }
 
-.vencendor-hero__panel {
+.vencendor-hero__layout {
     width: min(100%, 1020px);
     margin-inline: auto;
+}
+
+.vencendor-hero__panel {
     box-sizing: border-box;
-    padding: 52px 32px 44px;
     border: 1px solid #ffffff47;
     border-radius: 24px;
     background: #1e25328c;
     backdrop-filter: blur(14px);
     box-shadow: 0 30px 80px #0007, inset 0 1px #ffffff28;
+    padding: 52px 32px 44px;
     text-align: center;
 }
 
-.vencendor-hero__panel h1 {
+.vencendor-hero__title {
+    margin: 0;
     color: #fff;
     font-size: clamp(42px, 6vw, 68px);
     line-height: 1.1;
     font-weight: 400;
 }
 
-.vencendor-hero__panel h1 span {
+.vencendor-hero__title span {
     color: var(--vencendor-pink);
 }
 
@@ -861,14 +865,62 @@
 
 .vencendor-footer {
     --vencendor-section-bg: #272d37;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-    padding: 16px 20px;
+    padding: clamp(24px, 4vw, 42px) 20px;
     border-top: 1px solid #b9cdff33;
     color: #e0e8f5;
     background: var(--vencendor-section-bg) var(--vencendor-grid) 0 0 / 13px 13px;
+}
+
+.vencendor-footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 20px;
+    max-width: 960px;
+    margin-inline: auto;
+}
+
+.vencendor-footer__brand {
+    justify-self: start;
+    width: min(100%, 210px);
+}
+
+.vencendor-footer__details {
+    display: grid;
+    gap: 6px;
+    text-align: center;
+}
+
+.vencendor-footer__policies {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+}
+
+.vencendor-footer__top {
+    justify-self: end;
+}
+
+.vencendor-footer a[href]:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .vencendor-footer__inner {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .vencendor-footer__brand,
+    .vencendor-footer__top {
+        justify-self: center;
+    }
+
+    .vencendor-footer__brand {
+        width: min(100%, 160px);
+    }
 }
 
 @media (max-width: 900px) {

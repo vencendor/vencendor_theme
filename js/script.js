@@ -580,7 +580,8 @@ function progress(e, s) {
 }
 
 function reactionPointCalc(cssSelector){
-	return $(cssSelector).offset().top - $(window).height();
+	const offset = $(cssSelector).offset();
+	return offset ? offset.top - $(window).height() : Infinity;
 }
 
 
